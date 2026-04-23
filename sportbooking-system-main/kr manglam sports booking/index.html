@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KR Mangalam Sports Slot Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<script src="index.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="logo">
+      <div class="logo-ico">⬡</div>
+      <div>
+        <div class="logo-t">KR MANGALAM</div>
+        <div class="logo-s">Sports Slot Booking System</div>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <button class="nbtn on" id="navBook">Book Slot</button>
+      <button class="nbtn" id="navAdmin">Admin Panel</button>
+      <span class="admin-badge hide" id="adminBadge">🛡 Admin <button class="logout-btn" id="btnLogout" title="Logout">✕ Logout</button></span>
+    </nav>
+  </div>
+</header>
+
+<!-- BOOKING -->
+<section class="sec on" id="sec-booking">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-tag">University Sports — Official Portal</div>
+      <h1 class="hero-h">Reserve Your<br/><span>Game Time</span></h1>
+      <p class="hero-p">Book sports slots across 6 facilities. Fast, simple, real-time.</p>
+    </div>
+
+    <div class="chips">
+      <div class="chip">🏏 Cricket <span class="cap">22</span></div>
+      <div class="chip">⚽ Football <span class="cap">20</span></div>
+      <div class="chip">🏀 Basketball <span class="cap">10</span></div>
+      <div class="chip">🏓 Pickleball <span class="cap">8</span></div>
+      <div class="chip">🎾 Padelball <span class="cap">8</span></div>
+      <div class="chip">🏐 Volleyball <span class="cap">12</span></div>
+    </div>
+
+    <div class="card" id="formCard">
+      <div class="steps">
+        <div class="step on" id="sd1"><div class="step-c">1</div><div class="step-l">Student</div></div>
+        <div class="sline" id="sl1"></div>
+        <div class="step" id="sd2"><div class="step-c">2</div><div class="step-l">Slot</div></div>
+        <div class="sline" id="sl2"></div>
+        <div class="step" id="sd3"><div class="step-c">3</div><div class="step-l">Confirm</div></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="fstep" id="fs1">
+        <div class="ftitle">Student Details</div>
+        <div class="fg">
+          <label class="flabel">Full Name</label>
+          <input type="text" id="iName" class="finput" placeholder="e.g. Arjun Sharma" autocomplete="off"/>
+        </div>
+        <div class="fg">
+          <label class="flabel">Roll Number</label>
+          <input type="text" id="iRoll" class="finput" placeholder="e.g. KRM2024001" autocomplete="off"/>
+          <span class="fhint">One active booking per roll number</span>
+        </div>
+        <div class="err" id="e1"></div>
+        <div class="brow">
+          <button class="btn" id="btn1to2">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="fstep hide" id="fs2">
+        <div class="ftitle">Select Your Slot</div>
+        <div class="fg">
+          <label class="flabel">Sport</label>
+          <select id="iSport" class="finput">
+            <option value="">-- Choose a sport --</option>
+            <option>Cricket</option><option>Football</option>
+            <option>Basketball</option><option>Pickleball</option>
+            <option>Padelball</option><option>Volleyball</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="flabel">Date</label>
+          <input type="date" id="iDate" class="finput"/>
+        </div>
+        <div class="fg">
+          <label class="flabel">Time Slot</label>
+          <div class="sgrid" id="slotGrid">
+            <p style="color:var(--dim);font-size:13px;grid-column:1/-1">Select sport and date first.</p>
+          </div>
+        </div>
+        <div class="err" id="e2"></div>
+        <div class="brow">
+          <button class="btn2" id="btn2back">← Back</button>
+          <button class="btn" id="btn2to3">Review →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="fstep hide" id="fs3">
+        <div class="ftitle">Review & Confirm</div>
+        <div class="rcard" id="reviewBox"></div>
+        <div class="err" id="e3"></div>
+        <div class="brow">
+          <button class="btn2" id="btn3back">← Edit</button>
+          <button class="btn" id="btnConfirm">✓ Confirm Booking</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="card suc hide" id="sucPanel">
+      <div class="suc-ico">✓</div>
+      <div class="suc-t">Booking Confirmed!</div>
+      <div class="suc-m" id="sucMsg"></div>
+      <div class="brow ctr">
+        <button class="btn" id="btnReceipt">⬇ Download Receipt</button>
+        <button class="btn2" id="btnNew">+ New Booking</button>
+      </div>
+    </div>
+
+    <!-- Recent bookings -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Recent Bookings</div>
+        <button class="sbtn" id="btnRefreshRecent">↻ Refresh</button>
+      </div>
+      <div class="twrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>Name</th><th>Roll No.</th><th>Sport</th>
+            <th>Date</th><th>Time</th><th>Booking ID</th>
+          </tr></thead>
+          <tbody id="recentBody"><tr><td colspan="6" class="empty">No bookings yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="sec" id="sec-admin">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-tag">Admin Access</div>
+      <h1 class="hero-h">All <span>Bookings</span></h1>
+      <p class="hero-p">View, filter, export or clear all booking records.</p>
+    </div>
+
+    <div class="stats" id="statsRow"></div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Booking Records</div>
+        <div class="brow" style="gap:6px">
+          <button class="sbtn" id="btnRefreshAdmin">↻ Refresh</button>
+          <button class="sbtn red" id="btnCSV">⬇ Export CSV</button>
+          <button class="sbtn del" id="btnClear">🗑 Clear All</button>
+        </div>
+      </div>
+      <div class="frow">
+        <select class="finput sm" id="fSport">
+          <option value="">All Sports</option>
+          <option>Cricket</option><option>Football</option>
+          <option>Basketball</option><option>Pickleball</option>
+          <option>Padelball</option><option>Volleyball</option>
+        </select>
+        <input type="date" class="finput sm" id="fDate"/>
+        <button class="sbtn" id="btnClearFilter">✕ Clear Filters</button>
+      </div>
+      <div class="twrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>#</th><th>Booking ID</th><th>Name</th><th>Roll No.</th>
+            <th>Sport</th><th>Date</th><th>Time</th><th>Booked At</th>
+          </tr></thead>
+          <tbody id="adminBody"><tr><td colspan="8" class="empty">No bookings found.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>KR Mangalam University · Sports Slot Booking System · 2025</div>
+  <div style="letter-spacing:1px;text-transform:uppercase">Built for Student Athletes</div>
+</footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="overlay hide" id="loginOverlay">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="login-ico">🔐</span>
+      <div class="login-title">ADMIN LOGIN</div>
+      <div class="login-sub">KR Mangalam Sports · Restricted Access</div>
+    </div>
+    <div class="login-field">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Enter username" autocomplete="off" spellcheck="false"/>
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter password"/>
+    </div>
+    <div class="login-err" id="loginErr"></div>
+    <button class="login-btn" id="loginSubmit">Login to Admin Panel →</button>
+    <button class="login-cancel" id="loginCancel">← Go back to Booking</button>
+    <div class="login-hint">Contact sports dept. for admin credentials</div>
+  </div>
+</div>
+
+
+</body>
+</html>
